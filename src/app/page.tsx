@@ -53,7 +53,8 @@ const Home = () => {
           {" "}Página {page} de {data?.characters?.info?.pages ?? 1}{" "}
         </span>
 
-        <button type="button" onClick={() => setPage((prev) => prev + 1)} disabled={!data?.characters?.info?.next}>
+        <button type="button" onClick={() => setPage((prev) => prev + 1)} disabled={!data?.characters?.info?.next}
+        >
           Siguiente
         </button>
       </div>

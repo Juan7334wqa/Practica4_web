@@ -1,66 +1,64 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
 
-export default function Home() {
+import Link from "next/link";
+import { useState } from "react";
+import { useQuery } from "@apollo/client/react";
+import { GET_SIMPLE_CHARACTERS } from "@/features/characters/queries";
+import {
+  GetSimpleCharactersQuery,
+  GetSimpleCharactersQueryVariables,
+} from "@/gql/graphql";
+
+const Home = () => {
+  const [page, setPage] = useState(1);
+
+  const { data, loading, error } = useQuery<GetSimpleCharactersQuery,GetSimpleCharactersQueryVariables>(GET_SIMPLE_CHARACTERS, 
+    {variables: { page },notifyOnNetworkStatusChange: true,});
+
+  if (loading && !data) {
+    return <p>Cargando...</p>;
+  }
+
+  if (error) {
+    return <p>Error: {error.message}</p>;
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div>
+      <h1>Personajes</h1>
+
+      <p>Página actual: {page}</p>
+
+      {data?.characters?.results?.map((e) =>
+        e ? (
+          <div key={e.id}>
+            <p>{e.name}</p>
+            <p>{e.status}</p>
+
+            {e.image && (
+              <img src={e.image} alt={e.name ?? "personaje"}width="200"/>
+            )}
+
+            <Link href={`/detalle/${e.id}`}>Detalle</Link>
+          </div>
+        ) : null
+      )}
+
+      <div>
+        <button type="button" onClick={() => setPage((prev) => prev - 1)} disabled={!data?.characters?.info?.prev}>
+          Anterior
+          </button>
+
+        <span>
+          {" "}Página {page} de {data?.characters?.info?.pages ?? 1}{" "}
+        </span>
+
+        <button type="button" onClick={() => setPage((prev) => prev + 1)} disabled={!data?.characters?.info?.next}>
+          Siguiente
+        </button>
+      </div>
     </div>
   );
-}
+};
+
+export default Home;

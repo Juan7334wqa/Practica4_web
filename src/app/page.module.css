@@ -1,0 +1,89 @@
+.container {
+  padding: 24px;
+}
+
+.title {
+  margin-bottom: 24px;
+  font-size: 32px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  padding: 16px;
+  background-color: #ffffff;
+}
+
+.image {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+}
+
+.text {
+  margin: 0 0 8px 0;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+  color: #0070f3;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.button {
+  padding: 8px 14px;
+  border: 1px solid #cfcfcf;
+  background-color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pageInfo {
+  font-weight: 500;
+}
+
+.message {
+  padding: 24px;
+  font-size: 18px;
+}
